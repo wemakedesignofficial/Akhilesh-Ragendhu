@@ -129,3 +129,20 @@ body.invitation-closed{overflow:hidden}.invitation-opening.is-opening{opacity:0;
 .music-toggle[hidden]{display:none}.music-toggle{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;align-items:center;gap:10px;min-height:46px;padding:12px 18px;border:1px solid #B3965877;border-radius:40px;background:var(--paper);color:var(--green);box-shadow:0 5px 25px #362B2314;font:500 10px/1.5 var(--font-ui);letter-spacing:.6px;cursor:pointer;transition:transform .25s,box-shadow .25s}.music-toggle:hover{transform:translateY(-2px);box-shadow:0 7px 25px #362B2320}.music-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.music-toggle>svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}.music-indicator{display:flex;align-items:center;gap:3px;height:15px}.music-indicator i{width:2px;height:4px;background:var(--gold);border-radius:2px}.is-playing .music-indicator i{animation:music-bars 1s ease-in-out infinite alternate}.is-playing .music-indicator i:nth-child(2){animation-delay:-.4s}.is-playing .music-indicator i:nth-child(3){animation-delay:-.7s}@keyframes music-bars{to{height:14px}}.music-toggle:disabled{opacity:.65;cursor:default}
 @media(max-width:700px){.music-toggle{right:14px;bottom:max(14px,env(safe-area-inset-bottom));padding:11px 14px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.music-toggle,.music-indicator i{animation:none!important;transition:none!important}.is-playing .music-indicator i{height:10px}.music-toggle:hover{transform:none}}
+/* A dedicated first reveal keeps the wedding details below the opening scene. */
+.welcome-reveal{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:70px 24px 110px;text-align:center;isolation:isolate}
+.welcome-reveal:before{content:'';position:absolute;z-index:-1;width:min(620px,85vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#B3965814,transparent 70%);border:1px solid #B3965826;pointer-events:none}
+.reveal-monogram{font:500 clamp(100px,15vw,205px)/1.15 var(--font-display);letter-spacing:6px;color:var(--maroon);white-space:nowrap}
+.reveal-monogram span{font-size:.65em;font-style:italic;font-weight:400;color:var(--gold);margin:0 .08em}
+.reveal-tagline{font:italic 400 clamp(28px,3.6vw,46px)/1.45 var(--font-display);color:var(--gold);margin-top:30px;text-wrap:balance}
+.reveal-scroll{position:absolute;bottom:42px;display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:var(--brown);font:500 9px/1.6 var(--font-ui);letter-spacing:2px;text-transform:uppercase}
+.reveal-scroll span{font-size:24px;color:var(--gold);animation:reveal-arrow 3s ease-in-out infinite}
+.invitation-revealed .reveal-monogram{animation:monogram-enter 1.2s ease both}
+.invitation-revealed .reveal-tagline{animation:monogram-enter 1.2s ease .65s both}
+.invitation-revealed .reveal-scroll{animation:monogram-enter 1s ease 1.3s both}
+#opening-title{font-size:clamp(76px,10vw,125px);letter-spacing:4px;margin-top:22px}
+.hero{scroll-margin-top:20px;padding-top:65px;padding-bottom:65px}
+@keyframes monogram-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes reveal-arrow{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media(max-width:700px){.welcome-reveal{padding:65px 24px 120px;min-height:100svh}.reveal-monogram{font-size:clamp(88px,22vw,140px);letter-spacing:2px}.reveal-tagline{font-size:clamp(29px,7.4vw,38px);margin-top:30px}.reveal-scroll{bottom:95px;font-size:8px;letter-spacing:1.5px}#opening-title{font-size:90px}.hero{padding-top:45px;padding-bottom:30px}.welcome-reveal:before{width:92vw}}
+@media(prefers-reduced-motion:reduce){.invitation-revealed .reveal-monogram,.invitation-revealed .reveal-tagline,.invitation-revealed .reveal-scroll,.reveal-scroll span{animation:none!important}}

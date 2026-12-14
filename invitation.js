@@ -49,6 +49,7 @@ function openInvitation() {
     document.body.classList.remove('invitation-closed');
     invitationContent.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
+    invitationContent.classList.add('invitation-revealed');
   };
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finishOpening();
   else window.setTimeout(finishOpening, 2700);
