@@ -147,7 +147,7 @@ body.invitation-closed{overflow:hidden}.invitation-opening.is-opening{opacity:0;
 @media(max-width:700px){.welcome-reveal{padding:65px 24px 120px;min-height:100svh}.reveal-monogram{font-size:clamp(88px,22vw,140px);letter-spacing:2px}.reveal-tagline{font-size:clamp(29px,7.4vw,38px);margin-top:30px}.reveal-scroll{bottom:95px;font-size:8px;letter-spacing:1.5px}#opening-title{font-size:90px}.hero{padding-top:45px;padding-bottom:30px}.welcome-reveal:before{width:92vw}}
 @media(prefers-reduced-motion:reduce){.invitation-revealed .reveal-monogram,.invitation-revealed .reveal-tagline,.invitation-revealed .reveal-scroll,.reveal-scroll span{animation:none!important}}
 .flowers.bottom{width:200px;height:280px;background-position:right bottom;mask-image:linear-gradient(to right,transparent 0%,transparent 28%,#000 52%),linear-gradient(to top,#000 78%,transparent 100%);mask-composite:intersect}
-.welcome-reveal:after{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;background:url('hands-background.png') center 48% / cover no-repeat;opacity:.22;mask-image:linear-gradient(to bottom,transparent 0%,#000 15%,#000 77%,transparent 100%)}
+.welcome-reveal:after{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;background:url('hands-background.png') center / min(92vw,1000px) auto no-repeat;opacity:.22;mask-image:radial-gradient(ellipse 55% 38% at center,#000 45%,transparent 100%)}
 .welcome-reveal:before{background:radial-gradient(circle,#FAF4E84d,transparent 72%)}
 .reveal-monogram,.reveal-tagline{text-shadow:0 2px 18px #FAF4E8,0 1px 5px #FAF4E880}
-@media(max-width:700px){.welcome-reveal:after{background-position:51% center;opacity:.2}}
+@media(max-width:700px){.welcome-reveal:after{background-position:center;background-size:100% auto;opacity:.2;mask-image:radial-gradient(ellipse 65% 26% at center,#000 42%,transparent 100%)}}
